@@ -1,0 +1,117 @@
+erDiagram
+    STRANDS ||--o{ STUDENTS : "strand_id"
+    STRANDS ||--o{ SCHOLASTIC_RECORDS : "strand_id"
+    STRANDS ||--o{ CURRICULUM_SUBJECTS : "strand_id"
+    
+    SUBJECT_MASTERS ||--o{ CURRICULUM_SUBJECTS : "subject_id"
+    SUBJECT_MASTERS ||--o{ SUBJECTS : "subject_id"
+    SUBJECT_MASTERS ||--o{ REMEDIAL_CLASSES : "subject_id"
+    
+    CURRICULUM_YEARS ||--o{ CURRICULUM_SUBJECTS : "curriculum_year_id"
+    
+    STUDENTS ||--o{ SCHOLASTIC_RECORDS : "lrn"
+    SCHOLASTIC_RECORDS ||--o{ SUBJECTS : "id"
+    SCHOLASTIC_RECORDS ||--o{ REMEDIAL_CLASSES : "id"
+    
+    STRANDS {
+        int strand_id PK
+        string strand_code UK
+        string strand_name
+        text description
+        timestamp created_at
+    }
+    
+    SUBJECT_MASTERS {
+        int subject_id PK
+        string subject_code UK
+        string subject_name
+        enum subject_type
+        text description
+        timestamp created_at
+    }
+    
+    CURRICULUM_YEARS {
+        int curriculum_year_id PK
+        string year UK
+        string description
+        boolean is_active
+        timestamp created_at
+    }
+    
+    CURRICULUM_SUBJECTS {
+        int curriculum_subject_id PK
+        int curriculum_year_id FK
+        int strand_id FK
+        int subject_id FK
+        int grade_level
+        float credits
+        float hours
+        timestamp created_at
+    }
+    
+    STUDENTS {
+        string lrn PK
+        string last_name
+        string first_name
+        string middle_name
+        date birth_date
+        enum sex
+        date shs_admission_date
+        boolean hs_completer
+        float hs_gen_ave
+        boolean jhs_completer
+        float jhs_gen_ave
+        date grad_completion_date
+        string prev_school_name
+        string prev_school_address
+        boolean pept_passer
+        string pept_rating
+        boolean als_passer
+        string als_rating
+        int strand_id FK
+        float shs_gen_ave
+        string awards_honors
+        date shs_graduation_date
+        timestamp created_at
+    }
+    
+    SCHOLASTIC_RECORDS {
+        int id PK
+        string student_lrn FK
+        string school_name
+        string school_id
+        int grade_level
+        string school_year
+        string semester
+        int strand_id FK
+        string section
+        float semester_gen_ave
+        text remarks
+        string prepared_by
+        string certified_by
+        date date_checked
+    }
+    
+    SUBJECTS {
+        int id PK
+        int record_id FK
+        int subject_id FK
+        float q1_grade
+        float q2_grade
+        float final_grade
+        string action_taken
+    }
+    
+    REMEDIAL_CLASSES {
+        int id PK
+        int record_id FK
+        int subject_id FK
+        date conducted_from
+        date conducted_to
+        string school_name
+        string school_id
+        float sem_final_grade
+        float remedial_class_mark
+        float recomputed_final_grade
+        string action_taken
+    }
